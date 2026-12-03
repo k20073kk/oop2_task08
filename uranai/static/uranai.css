@@ -1,0 +1,113 @@
+html, body {
+    min-height: 100%;
+}
+
+body {
+    font-family: sans-serif;
+    text-align: center;
+	
+    margin: 0;
+    padding-top: 50px;
+
+    min-height: 100vh;
+
+    background: linear-gradient(
+        #00ff00
+    );
+
+    background-repeat: no-repeat;
+}
+
+form {
+    width: 70%;
+    max-width: 400px;
+
+    display: inline-block;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid black;
+}
+div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px;
+
+    transform: translateX(-30px);
+}
+
+h1 {
+    font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+
+    font-size: 4em;
+
+    font-style: italic;
+
+    font-weight: bold;
+
+    transform: scaleY(1.3);
+
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        violet,
+        red
+    );
+
+    background-size: 400%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbow 12s linear infinite;
+}
+
+
+@keyframes rainbow {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+label {
+    display: inline-block;
+    width: 100px;
+    text-align: right;
+    margin-right: 10px;
+}
+
+input[type="text"],
+input[type="date"] {
+    width: 200px;
+    padding: 5px;
+
+    text-align: right;
+
+    border: 1px solid black;
+}
+
+button {
+    padding: 5px 20px;
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    border-radius: 5px;
+
+    font-weight: bold;
+}
+
+.result {
+    display: inline-block;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
