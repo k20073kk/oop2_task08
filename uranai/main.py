@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -15,13 +16,34 @@ def uranai():
 
 @app.route("/uranai/play", methods=["POST"])
 def uranai_play():
-    name = request.form.get("name", "")
-    birthday = request.form.get("birthday", "")
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "").strip()
 
-    return (
-        f"名前: {name}<br>"
-        f"生年月日: {birthday}"
-    )
+    # 入力不備チェック
+    if not name or not birthday_str:
+        return "入力不備で占えませんでした"
+
+    try:
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+
+        birth_date = datetime.strptime(
+            birthday_str,
+            "%Y-%m-%d"
+        )
+        birth_int = int(
+            birth_date.strftime("%Y%m%d")
+        )
+
+        results_table = [5, 1, 3, 2, 4]
+
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        rank = results_table[index]
+
+        return f"占い結果: {rank}"
+
+    except ValueError:
+        return "入力不備で占えませんでした"
 
 
 if __name__ == "__main__":
